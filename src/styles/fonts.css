@@ -1,7 +1,0 @@
-/*
- * Typography: Poppins (headings) + Inter (body)
- * Loaded via Google Fonts CDN for now. For production, download the variable
- * font files into src/assets/fonts and switch to local @font-face rules to
- * avoid a third-party network request and improve LCP.
- */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap");
