@@ -1,36 +1,20 @@
-# ThePath
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Educational institute discovery platform. React + Vite + Tailwind frontend,
-deployed on Vercel as a static site with one serverless API route for the
-AI Counselor feature.
+# Run and deploy your AI Studio app
 
-## Local development
+This contains everything you need to run your app locally.
 
-```bash
-npm install
-npm run dev
-```
+View your app in AI Studio: https://ai.studio/apps/a04c26de-8e1c-4926-8bcb-0365382bf842
 
-The AI Counselor chat will work locally too, but only if `GEMINI_API_KEY`
-is set — see below. Without it, the chat falls back to a canned response.
+## Run Locally
 
-## Deploying / updating on Vercel
+**Prerequisites:**  Node.js
 
-1. Replace the contents of your existing repo folder (keep the `.git` folder)
-   with these files.
-2. In the Vercel project dashboard: **Settings → Environment Variables**,
-   add:
-   - `GEMINI_API_KEY` = your Gemini API key
-     (get one at https://aistudio.google.com/apikey)
-3. Commit and push:
-   ```bash
-   git add .
-   git commit -m "Deploy ThePath app"
-   git push
-   ```
-4. Vercel will auto-detect this as a Vite project and automatically deploy
-   `api/ai/chat.ts` as a serverless function — no extra config needed.
 
-If you don't set `GEMINI_API_KEY`, the site still works fully — the AI
-Counselor just replies with a fixed fallback message instead of a live
-Gemini response.
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
