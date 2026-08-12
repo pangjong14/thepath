@@ -1,7 +1,7 @@
 import React from 'react';
 import { Institute } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { Star, MapPin, Bookmark, Scale, ArrowRight, Building2, Check, ExternalLink } from 'lucide-react';
+import { Star, MapPin, Bookmark, Scale, ArrowRight } from 'lucide-react';
 
 interface InstituteCardProps {
   institute: Institute;
@@ -27,18 +27,14 @@ export const InstituteCard: React.FC<InstituteCardProps> = ({ institute, compact
       {/* Cover Image & Badges */}
       <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-[#E8EDE4]">
         <img
-          src={institute.coverImage || '/imperial.jpg'}
+          src={institute.coverImage || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&auto=format&fit=crop&q=80'}
           alt={institute.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             target.onerror = null;
-            if (institute.id === 'inst-imperial') {
-              target.src = '/imperial.jpg';
-            } else {
-              target.src = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&auto=format&fit=crop&q=80';
-            }
+            target.src = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&auto=format&fit=crop&q=80';
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#263129]/80 via-[#263129]/20 to-transparent" />
@@ -145,41 +141,13 @@ export const InstituteCard: React.FC<InstituteCardProps> = ({ institute, compact
             )}
           </div>
 
-          {/* Popular Courses Pills */}
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {(institute.popularCourses || []).slice(0, 3).map((course, i) => (
-              <span
-                key={i}
-                className="px-2 py-0.5 text-[11px] font-medium bg-[#E8EDE4] text-[#344238] rounded-md truncate max-w-[150px]"
-              >
-                {course}
-              </span>
-            ))}
-            {(institute.popularCourses?.length || 0) > 3 && (
-              <span className="px-1.5 py-0.5 text-[10px] font-medium text-[#6B746D]">
-                +{(institute.popularCourses?.length || 0) - 3} more
-              </span>
-            )}
-          </div>
         </div>
 
         {/* Action Buttons Footer */}
-        <div className="pt-2 border-t border-[#D9DED5] flex items-center justify-between gap-2">
-          <button
-            onClick={() => toggleCompareInstitute(institute.id)}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
-              compared
-                ? 'bg-[#E8EDE4] border-[#879A77] text-[#344238]'
-                : 'border-[#D9DED5] hover:bg-[#F7F5EF] text-[#344238]'
-            }`}
-          >
-            {compared ? <Check className="w-3.5 h-3.5 text-[#879A77]" /> : <Scale className="w-3.5 h-3.5 text-[#6B746D]" />}
-            {compared ? 'Compared' : 'Compare'}
-          </button>
-
+        <div className="pt-2 border-t border-[#D9DED5]">
           <button
             onClick={() => navigateTo('/institute', { id: institute.id })}
-            className="flex-1 py-2 px-3 text-xs font-semibold text-white bg-[#879A77] hover:bg-[#344238] active:bg-[#263129] rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1 group/btn"
+            className="w-full py-2.5 px-3 text-xs font-semibold text-white bg-[#879A77] hover:bg-[#344238] active:bg-[#263129] rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 group/btn cursor-pointer"
           >
             <span>View Details</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
